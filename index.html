@@ -2,17 +2,25 @@
 <html lang="it">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#070d19" />
   <title>Vincenzo D'Antuono — Private Advisor</title>
-  <meta name="description" content="Biglietto digitale di Vincenzo D'Antuono, Private Advisor presso Alleanza Assicurazioni S.p.A." />
+  <meta name="description" content="Biglietto digitale di Vincenzo D'Antuono, Private Advisor presso Alleanza Assicurazioni S.p.A. Consulenza su protezione, risparmio e previdenza." />
 
-  <!-- Open Graph per anteprime su WhatsApp, iMessage, LinkedIn -->
+  <!-- Open Graph / WhatsApp / iMessage -->
   <meta property="og:type" content="profile" />
+  <meta property="og:locale" content="it_IT" />
   <meta property="og:title" content="Vincenzo D'Antuono — Private Advisor" />
-  <meta property="og:description" content="Salva il contatto in rubrica, scrivi su WhatsApp o apri il profilo." />
+  <meta property="og:description" content="Alleanza Assicurazioni S.p.A. • Salva il contatto in rubrica o scrivimi su WhatsApp." />
   <meta property="og:url" content="https://vincenzodantuono88-oss.github.io/contatto-nfc/" />
-  <!-- Se carichi avatar.jpg nella root del repo, decommenta la riga sotto -->
-  <!-- <meta property="og:image" content="https://vincenzodantuono88-oss.github.io/contatto-nfc/avatar.jpg" /> -->
+  <meta property="og:image" content="https://vincenzodantuono88-oss.github.io/contatto-nfc/avatar.jpg" />
+  <meta property="og:image:alt" content="Foto profilo di Vincenzo D'Antuono" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Vincenzo D'Antuono — Private Advisor" />
+  <meta name="twitter:description" content="Salva il contatto in rubrica, chiama o scrivi su WhatsApp." />
+  <meta name="twitter:image" content="https://vincenzodantuono88-oss.github.io/contatto-nfc/avatar.jpg" />
 
   <style>
     :root {
@@ -25,9 +33,10 @@
       --accent: #38bdf8;
       --accent-2: #0284c7;
       --gold: #e2b857;
+      --radius: 26px;
     }
 
-    * { box-sizing: border-box; }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     body {
       margin: 0;
@@ -39,7 +48,7 @@
       color: var(--text);
       background:
         radial-gradient(900px 500px at 50% -10%, rgba(56, 189, 248, 0.18), transparent 60%),
-        radial-gradient(600px 400px at 90% 100%, rgba(226, 184, 87, 0.10), transparent 60%),
+        radial-gradient(600px 400px at 90% 100%, rgba(226, 184, 87, 0.12), transparent 60%),
         var(--bg);
     }
 
@@ -48,10 +57,16 @@
       max-width: 430px;
       background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.01)), var(--surface);
       border: 1px solid var(--border);
-      border-radius: 26px;
-      padding: 28px 22px 22px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      border-radius: var(--radius);
+      padding: 26px 22px 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
       backdrop-filter: blur(12px);
+      animation: fadeUp 0.4s ease-out;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .top-bar {
@@ -66,9 +81,9 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.04em;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
       color: var(--gold);
       background: rgba(226, 184, 87, 0.12);
@@ -77,13 +92,23 @@
       border-radius: 999px;
     }
 
+    .badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+
     .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       background: var(--surface-2);
       border: 1px solid var(--border);
       color: var(--text);
       border-radius: 999px;
       padding: 7px 12px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 600;
       cursor: pointer;
     }
@@ -95,23 +120,26 @@
     }
 
     .avatar {
-      width: 84px;
-      height: 84px;
+      width: 96px;
+      height: 96px;
       margin: 0 auto 14px;
       border-radius: 50%;
       display: grid;
       place-items: center;
-      font-size: 1.6rem;
+      font-size: 1.8rem;
       font-weight: 700;
       color: #07111f;
       background: linear-gradient(135deg, var(--accent), var(--gold));
-      border: 3px solid rgba(255,255,255,0.16);
+      border: 3px solid rgba(255,255,255,0.18);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
       overflow: hidden;
     }
+
     .avatar img {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: 50% 20%;
       display: block;
     }
 
@@ -131,14 +159,14 @@
     .org {
       margin: 0;
       color: var(--muted);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
     }
 
     .primary-cta {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 9px;
       width: 100%;
       text-decoration: none;
       color: #ffffff;
@@ -146,10 +174,12 @@
       padding: 14px 18px;
       border-radius: 15px;
       font-weight: 700;
-      font-size: 1rem;
+      font-size: 0.98rem;
       margin-bottom: 12px;
       box-shadow: 0 10px 24px rgba(2, 132, 199, 0.35);
+      transition: transform 0.12s ease, filter 0.12s ease;
     }
+    .primary-cta:hover { filter: brightness(1.06); transform: translateY(-1px); }
 
     .grid-actions {
       display: grid;
@@ -162,7 +192,7 @@
       display: flex;
       flex-direction: column;
       align-items: flex-start;
-      gap: 3px;
+      gap: 4px;
       text-decoration: none;
       color: var(--text);
       background: var(--surface-2);
@@ -175,13 +205,19 @@
       background: rgba(255,255,255,0.09);
       transform: translateY(-1px);
     }
-    .tile strong { font-size: 0.95rem; }
-    .tile span { font-size: 0.78rem; color: var(--muted); }
+    .tile-head {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.94rem;
+      font-weight: 600;
+    }
+    .tile span { font-size: 0.77rem; color: var(--muted); }
 
     .row-actions {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
       margin-bottom: 16px;
     }
 
@@ -190,27 +226,47 @@
       border: 1px solid var(--border);
       color: var(--text);
       border-radius: 12px;
-      padding: 10px 12px;
-      font-size: 0.85rem;
+      padding: 9px 8px;
+      font-size: 0.79rem;
       font-weight: 600;
       cursor: pointer;
     }
     .mini-btn:hover { background: var(--surface-2); }
 
-    .note {
+    .services {
       background: rgba(255,255,255,0.03);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px 14px;
-      font-size: 0.83rem;
+      border-radius: 16px;
+      padding: 14px;
+      font-size: 0.82rem;
       color: var(--muted);
-      line-height: 1.45;
+      line-height: 1.5;
+    }
+    .services strong {
+      display: block;
+      color: var(--text);
+      font-size: 0.84rem;
+      margin-bottom: 6px;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .chip {
+      font-size: 0.73rem;
+      color: var(--text);
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      padding: 4px 9px;
+      border-radius: 999px;
     }
 
     .footer {
       margin-top: 16px;
       text-align: center;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       color: var(--muted);
     }
 
@@ -224,7 +280,7 @@
       border: 1px solid rgba(255,255,255,0.18);
       padding: 10px 16px;
       border-radius: 999px;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       opacity: 0;
       pointer-events: none;
       transition: all 0.2s ease;
@@ -244,8 +300,10 @@
       max-width: 340px;
       width: calc(100% - 32px);
       text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
     }
-    dialog::backdrop { background: rgba(0, 0, 0, 0.7); }
+    dialog::backdrop { background: rgba(0, 0, 0, 0.72); }
+
     .qr-canvas {
       background: #fff;
       padding: 12px;
@@ -253,20 +311,34 @@
       display: inline-block;
       margin: 12px 0;
     }
+    .dialog-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    svg { flex-shrink: 0; }
   </style>
 </head>
 <body>
   <main class="card">
     <div class="top-bar">
-      <span class="badge">NFC Digital Card</span>
-      <button class="icon-btn" type="button" id="openQrBtn">Mostra QR</button>
+      <span class="badge"><span class="badge-dot"></span>NFC Digital Card</span>
+      <button class="icon-btn" type="button" id="openQrBtn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+          <rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM18 14h3v2M14 19h2"/>
+        </svg>
+        QR Code
+      </button>
     </div>
 
     <section class="profile">
       <div class="avatar" id="avatarBox">
-        <!-- Se carichi avatar.jpg nella root del repo, sostituisci con:
-        <img src="./avatar.jpg" alt="Vincenzo D'Antuono" /> -->
-        VD
+        <img
+          src="./avatar.jpg"
+          alt="Vincenzo D'Antuono"
+          onerror="this.remove(); document.getElementById('avatarBox').textContent='VD';"
+        />
       </div>
       <h1>Vincenzo D'Antuono</h1>
       <p class="role">Private Advisor</p>
@@ -274,35 +346,71 @@
     </section>
 
     <a class="primary-cta" href="./vincenzo.vcf" download="Vincenzo-DAntuono.vcf">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+        <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/>
+        <line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/>
+      </svg>
       Salva in rubrica (.vcf)
     </a>
 
     <div class="grid-actions">
       <a class="tile" href="tel:+393888983886">
-        <strong>Chiama</strong>
+        <div class="tile-head">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+          Chiama
+        </div>
         <span>+39 388 898 3886</span>
       </a>
+
       <a class="tile" href="https://wa.me/393888983886?text=Ciao%20Vincenzo%2C%20ti%20contatto%20dal%20tuo%20biglietto%20digitale." target="_blank" rel="noopener">
-        <strong>WhatsApp</strong>
+        <div class="tile-head">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2" aria-hidden="true">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+          </svg>
+          WhatsApp
+        </div>
         <span>Messaggio rapido</span>
       </a>
+
       <a class="tile" href="mailto:Vincenzo.dantuono@alfuturosa.it?subject=Richiesta%20consulenza">
-        <strong>Email</strong>
+        <div class="tile-head">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" aria-hidden="true">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>
+          </svg>
+          Email
+        </div>
         <span>Scrivimi ora</span>
       </a>
+
       <a class="tile" href="https://www.linkedin.com/in/vincenzo-d%E2%80%99antuono-930815442" target="_blank" rel="noopener">
-        <strong>LinkedIn</strong>
-        <span>Profilo professionale</span>
+        <div class="tile-head">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2" aria-hidden="true">
+            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+            <rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/>
+          </svg>
+          LinkedIn
+        </div>
+        <span>Profilo pubblico</span>
       </a>
     </div>
 
     <div class="row-actions">
-      <button class="mini-btn" type="button" id="copyPhoneBtn">Copia telefono</button>
-      <button class="mini-btn" type="button" id="shareBtn">Condividi card</button>
+      <button class="mini-btn" type="button" id="copyPhoneBtn">Copia tel</button>
+      <button class="mini-btn" type="button" id="copyEmailBtn">Copia email</button>
+      <button class="mini-btn" type="button" id="shareBtn">Condividi</button>
     </div>
 
-    <div class="note">
-      Consulenza personalizzata su protezione, risparmio e pianificazione previdenziale.
+    <div class="services">
+      <strong>Consulenza personalizzata</strong>
+      Affiancamento dedicato per proteggere il presente e pianificare il futuro.
+      <div class="chips">
+        <span class="chip">Protezione</span>
+        <span class="chip">Risparmio</span>
+        <span class="chip">Previdenza</span>
+        <span class="chip">Investimenti</span>
+      </div>
     </div>
 
     <div class="footer">
@@ -312,17 +420,19 @@
 
   <dialog id="qrDialog">
     <h2 style="margin:0 0 4px;font-size:1.15rem;">Scansiona per aprire</h2>
-    <p style="margin:0;color:var(--muted);font-size:0.85rem;">Condividi il biglietto senza NFC</p>
+    <p style="margin:0;color:var(--muted);font-size:0.84rem;">Condividi il biglietto senza NFC</p>
     <div class="qr-canvas">
       <img
-        id="qrImg"
         src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=8&data=https%3A%2F%2Fvincenzodantuono88-oss.github.io%2Fcontatto-nfc%2F"
         alt="QR Code biglietto Vincenzo D'Antuono"
         width="200"
         height="200"
       />
     </div>
-    <button class="mini-btn" type="button" id="closeQrBtn" style="width:100%;">Chiudi</button>
+    <div class="dialog-actions">
+      <button class="mini-btn" type="button" id="copyLinkBtn">Copia link</button>
+      <button class="mini-btn" type="button" id="closeQrBtn">Chiudi</button>
+    </div>
   </dialog>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -339,17 +449,20 @@
       window.__toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
     }
 
+    async function copyText(text, okMsg) {
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast(okMsg);
+      } catch {
+        showToast('Copia manuale: ' + text);
+      }
+    }
+
     document.getElementById('openQrBtn').addEventListener('click', () => qrDialog.showModal());
     document.getElementById('closeQrBtn').addEventListener('click', () => qrDialog.close());
-
-    document.getElementById('copyPhoneBtn').addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText('+393888983886');
-        showToast('Numero copiato');
-      } catch {
-        showToast('Copia non supportata');
-      }
-    });
+    document.getElementById('copyLinkBtn').addEventListener('click', () => copyText(cardUrl, 'Link copiato'));
+    document.getElementById('copyPhoneBtn').addEventListener('click', () => copyText('+393888983886', 'Numero copiato'));
+    document.getElementById('copyEmailBtn').addEventListener('click', () => copyText('Vincenzo.dantuono@alfuturosa.it', 'Email copiata'));
 
     document.getElementById('shareBtn').addEventListener('click', async () => {
       if (navigator.share) {
@@ -361,12 +474,7 @@
           });
         } catch {}
       } else {
-        try {
-          await navigator.clipboard.writeText(cardUrl);
-          showToast('Link copiato');
-        } catch {
-          showToast('Condividi: ' + cardUrl);
-        }
+        copyText(cardUrl, 'Link copiato');
       }
     });
   </script>
