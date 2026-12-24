@@ -4,66 +4,371 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Vincenzo D'Antuono — Private Advisor</title>
+  <meta name="description" content="Biglietto digitale di Vincenzo D'Antuono, Private Advisor presso Alleanza Assicurazioni S.p.A." />
+
+  <!-- Open Graph per anteprime su WhatsApp, iMessage, LinkedIn -->
+  <meta property="og:type" content="profile" />
+  <meta property="og:title" content="Vincenzo D'Antuono — Private Advisor" />
+  <meta property="og:description" content="Salva il contatto in rubrica, scrivi su WhatsApp o apri il profilo." />
+  <meta property="og:url" content="https://vincenzodantuono88-oss.github.io/contatto-nfc/" />
+  <!-- Se carichi avatar.jpg nella root del repo, decommenta la riga sotto -->
+  <!-- <meta property="og:image" content="https://vincenzodantuono88-oss.github.io/contatto-nfc/avatar.jpg" /> -->
+
   <style>
     :root {
-      --bg: #0f172a;
-      --card: #1e293b;
+      --bg: #070d19;
+      --surface: #101a2e;
+      --surface-2: rgba(255, 255, 255, 0.05);
+      --border: rgba(255, 255, 255, 0.11);
       --text: #f8fafc;
       --muted: #94a3b8;
-      --btn: #0284c7;
-      --btn-hover: #0369a1;
+      --accent: #38bdf8;
+      --accent-2: #0284c7;
+      --gold: #e2b857;
     }
+
     * { box-sizing: border-box; }
+
     body {
       margin: 0;
       min-height: 100vh;
       display: grid;
       place-items: center;
       padding: 20px;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: var(--bg);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       color: var(--text);
+      background:
+        radial-gradient(900px 500px at 50% -10%, rgba(56, 189, 248, 0.18), transparent 60%),
+        radial-gradient(600px 400px at 90% 100%, rgba(226, 184, 87, 0.10), transparent 60%),
+        var(--bg);
     }
+
     .card {
       width: 100%;
-      max-width: 420px;
-      background: var(--card);
-      border-radius: 20px;
-      padding: 28px 22px;
-      text-align: center;
+      max-width: 430px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.01)), var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 28px 22px 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(12px);
     }
-    h1 { margin: 0 0 6px; font-size: 1.5rem; }
-    .role { color: #38bdf8; font-weight: 600; margin: 0 0 4px; }
-    .org { color: var(--muted); margin: 0 0 22px; font-size: .95rem; }
-    .actions { display: grid; gap: 10px; }
-    a.btn {
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      gap: 8px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: rgba(226, 184, 87, 0.12);
+      border: 1px solid rgba(226, 184, 87, 0.28);
+      padding: 6px 10px;
+      border-radius: 999px;
+    }
+
+    .icon-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .icon-btn:hover { background: rgba(255,255,255,0.1); }
+
+    .profile {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .avatar {
+      width: 84px;
+      height: 84px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #07111f;
+      background: linear-gradient(135deg, var(--accent), var(--gold));
+      border: 3px solid rgba(255,255,255,0.16);
+      overflow: hidden;
+    }
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
       display: block;
+    }
+
+    h1 {
+      margin: 0 0 4px;
+      font-size: 1.55rem;
+      letter-spacing: -0.02em;
+    }
+
+    .role {
+      margin: 0 0 4px;
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.98rem;
+    }
+
+    .org {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .primary-cta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      text-decoration: none;
+      color: #ffffff;
+      background: linear-gradient(135deg, var(--accent-2), var(--accent));
+      padding: 14px 18px;
+      border-radius: 15px;
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 12px;
+      box-shadow: 0 10px 24px rgba(2, 132, 199, 0.35);
+    }
+
+    .grid-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .tile {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 3px;
       text-decoration: none;
       color: var(--text);
-      background: var(--btn);
-      padding: 13px 16px;
-      border-radius: 12px;
-      font-weight: 600;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 13px 14px;
+      transition: transform 0.12s ease, background 0.12s ease;
     }
-    a.btn:hover { background: var(--btn-hover); }
-    a.btn.secondary {
-      background: rgba(255,255,255,.08);
-      border: 1px solid rgba(255,255,255,.14);
+    .tile:hover {
+      background: rgba(255,255,255,0.09);
+      transform: translateY(-1px);
+    }
+    .tile strong { font-size: 0.95rem; }
+    .tile span { font-size: 0.78rem; color: var(--muted); }
+
+    .row-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .mini-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .mini-btn:hover { background: var(--surface-2); }
+
+    .note {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 0.83rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .footer {
+      margin-top: 16px;
+      text-align: center;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.18);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 50;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    dialog {
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      background: var(--surface);
+      color: var(--text);
+      padding: 22px;
+      max-width: 340px;
+      width: calc(100% - 32px);
+      text-align: center;
+    }
+    dialog::backdrop { background: rgba(0, 0, 0, 0.7); }
+    .qr-canvas {
+      background: #fff;
+      padding: 12px;
+      border-radius: 14px;
+      display: inline-block;
+      margin: 12px 0;
     }
   </style>
 </head>
 <body>
   <main class="card">
-    <h1>Vincenzo D'Antuono</h1>
-    <p class="role">Private Advisor</p>
-    <p class="org">Alleanza Assicurazioni S.p.A.</p>
-    <div class="actions">
-      <a class="btn" href="./vincenzo.vcf" download="Vincenzo-DAntuono.vcf">Salva in rubrica (.vcf)</a>
-      <a class="btn secondary" href="tel:+393888983886">Chiama</a>
-      <a class="btn secondary" href="https://wa.me/393888983886" target="_blank" rel="noopener">WhatsApp</a>
-      <a class="btn secondary" href="mailto:Vincenzo.dantuono@alfuturosa.it">Invia Email</a>
-      <a class="btn secondary" href="https://www.linkedin.com/in/vincenzo-d%E2%80%99antuono-930815442" target="_blank" rel="noopener">LinkedIn</a>
+    <div class="top-bar">
+      <span class="badge">NFC Digital Card</span>
+      <button class="icon-btn" type="button" id="openQrBtn">Mostra QR</button>
+    </div>
+
+    <section class="profile">
+      <div class="avatar" id="avatarBox">
+        <!-- Se carichi avatar.jpg nella root del repo, sostituisci con:
+        <img src="./avatar.jpg" alt="Vincenzo D'Antuono" /> -->
+        VD
+      </div>
+      <h1>Vincenzo D'Antuono</h1>
+      <p class="role">Private Advisor</p>
+      <p class="org">Alleanza Assicurazioni S.p.A.</p>
+    </section>
+
+    <a class="primary-cta" href="./vincenzo.vcf" download="Vincenzo-DAntuono.vcf">
+      Salva in rubrica (.vcf)
+    </a>
+
+    <div class="grid-actions">
+      <a class="tile" href="tel:+393888983886">
+        <strong>Chiama</strong>
+        <span>+39 388 898 3886</span>
+      </a>
+      <a class="tile" href="https://wa.me/393888983886?text=Ciao%20Vincenzo%2C%20ti%20contatto%20dal%20tuo%20biglietto%20digitale." target="_blank" rel="noopener">
+        <strong>WhatsApp</strong>
+        <span>Messaggio rapido</span>
+      </a>
+      <a class="tile" href="mailto:Vincenzo.dantuono@alfuturosa.it?subject=Richiesta%20consulenza">
+        <strong>Email</strong>
+        <span>Scrivimi ora</span>
+      </a>
+      <a class="tile" href="https://www.linkedin.com/in/vincenzo-d%E2%80%99antuono-930815442" target="_blank" rel="noopener">
+        <strong>LinkedIn</strong>
+        <span>Profilo professionale</span>
+      </a>
+    </div>
+
+    <div class="row-actions">
+      <button class="mini-btn" type="button" id="copyPhoneBtn">Copia telefono</button>
+      <button class="mini-btn" type="button" id="shareBtn">Condividi card</button>
+    </div>
+
+    <div class="note">
+      Consulenza personalizzata su protezione, risparmio e pianificazione previdenziale.
+    </div>
+
+    <div class="footer">
+      vincenzodantuono88-oss.github.io/contatto-nfc
     </div>
   </main>
+
+  <dialog id="qrDialog">
+    <h2 style="margin:0 0 4px;font-size:1.15rem;">Scansiona per aprire</h2>
+    <p style="margin:0;color:var(--muted);font-size:0.85rem;">Condividi il biglietto senza NFC</p>
+    <div class="qr-canvas">
+      <img
+        id="qrImg"
+        src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=8&data=https%3A%2F%2Fvincenzodantuono88-oss.github.io%2Fcontatto-nfc%2F"
+        alt="QR Code biglietto Vincenzo D'Antuono"
+        width="200"
+        height="200"
+      />
+    </div>
+    <button class="mini-btn" type="button" id="closeQrBtn" style="width:100%;">Chiudi</button>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const cardUrl = 'https://vincenzodantuono88-oss.github.io/contatto-nfc/';
+    const toast = document.getElementById('toast');
+    const qrDialog = document.getElementById('qrDialog');
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+
+    document.getElementById('openQrBtn').addEventListener('click', () => qrDialog.showModal());
+    document.getElementById('closeQrBtn').addEventListener('click', () => qrDialog.close());
+
+    document.getElementById('copyPhoneBtn').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText('+393888983886');
+        showToast('Numero copiato');
+      } catch {
+        showToast('Copia non supportata');
+      }
+    });
+
+    document.getElementById('shareBtn').addEventListener('click', async () => {
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: "Vincenzo D'Antuono — Private Advisor",
+            text: 'Biglietto digitale di Vincenzo D’Antuono (Alleanza Assicurazioni S.p.A.)',
+            url: cardUrl
+          });
+        } catch {}
+      } else {
+        try {
+          await navigator.clipboard.writeText(cardUrl);
+          showToast('Link copiato');
+        } catch {
+          showToast('Condividi: ' + cardUrl);
+        }
+      }
+    });
+  </script>
 </body>
 </html>
