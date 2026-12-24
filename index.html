@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vincenzo D'Antuono — Private Advisor</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --btn: #0284c7;
+      --btn-hover: #0369a1;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--card);
+      border-radius: 20px;
+      padding: 28px 22px;
+      text-align: center;
+    }
+    h1 { margin: 0 0 6px; font-size: 1.5rem; }
+    .role { color: #38bdf8; font-weight: 600; margin: 0 0 4px; }
+    .org { color: var(--muted); margin: 0 0 22px; font-size: .95rem; }
+    .actions { display: grid; gap: 10px; }
+    a.btn {
+      display: block;
+      text-decoration: none;
+      color: var(--text);
+      background: var(--btn);
+      padding: 13px 16px;
+      border-radius: 12px;
+      font-weight: 600;
+    }
+    a.btn:hover { background: var(--btn-hover); }
+    a.btn.secondary {
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.14);
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>Vincenzo D'Antuono</h1>
+    <p class="role">Private Advisor</p>
+    <p class="org">Alleanza Assicurazioni S.p.A.</p>
+    <div class="actions">
+      <a class="btn" href="./vincenzo.vcf" download="Vincenzo-DAntuono.vcf">Salva in rubrica (.vcf)</a>
+      <a class="btn secondary" href="tel:+393888983886">Chiama</a>
+      <a class="btn secondary" href="https://wa.me/393888983886" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="btn secondary" href="mailto:Vincenzo.dantuono@alfuturosa.it">Invia Email</a>
+      <a class="btn secondary" href="https://www.linkedin.com/in/vincenzo-d-antuono-930815442" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </main>
+</body>
+</html>
