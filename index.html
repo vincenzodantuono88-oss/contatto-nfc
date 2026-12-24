@@ -190,15 +190,14 @@
 
     .tile {
       display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 4px;
+      align-items: center;
+      justify-content: center;
       text-decoration: none;
       color: var(--text);
       background: var(--surface-2);
       border: 1px solid var(--border);
       border-radius: 15px;
-      padding: 13px 14px;
+      padding: 14px;
       transition: transform 0.12s ease, background 0.12s ease;
     }
     .tile:hover {
@@ -208,11 +207,10 @@
     .tile-head {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      font-size: 0.94rem;
+      gap: 8px;
+      font-size: 0.96rem;
       font-weight: 600;
     }
-    .tile span { font-size: 0.77rem; color: var(--muted); }
 
     .row-actions {
       display: grid;
@@ -369,7 +367,6 @@
           </svg>
           Chiama
         </div>
-        <span>+39 388 898 3886</span>
       </a>
 
       <a class="tile" href="https://wa.me/393888983886?text=Ciao%20Vincenzo%2C%20ti%20contatto%20dal%20tuo%20biglietto%20digitale." target="_blank" rel="noopener">
@@ -379,7 +376,6 @@
           </svg>
           WhatsApp
         </div>
-        <span>Messaggio rapido</span>
       </a>
 
       <a class="tile" href="mailto:Vincenzo.dantuono@alfuturosa.it?subject=Richiesta%20consulenza">
@@ -389,7 +385,6 @@
           </svg>
           Email
         </div>
-        <span>Scrivimi ora</span>
       </a>
 
       <a class="tile" href="https://www.linkedin.com/in/vincenzo-d%E2%80%99antuono-930815442" target="_blank" rel="noopener">
@@ -400,7 +395,6 @@
           </svg>
           LinkedIn
         </div>
-        <span>Profilo pubblico</span>
       </a>
     </div>
 
