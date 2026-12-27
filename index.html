@@ -119,7 +119,6 @@
       margin-bottom: 22px;
     }
 
-    /* Cornice pulita senza sfumatura arcobaleno */
     .avatar {
       width: 98px;
       height: 98px;
@@ -220,7 +219,6 @@
       margin-bottom: 18px;
     }
 
-    /* Maggiore leggibilità per Copia tel e Condividi */
     .mini-btn {
       background: rgba(255, 255, 255, 0.065);
       border: 1px solid rgba(255, 255, 255, 0.22);
@@ -237,7 +235,6 @@
       border-color: rgba(56, 189, 248, 0.45);
     }
 
-    /* Stacco visivo sulla sezione finale */
     .services {
       margin-top: 4px;
       padding: 16px 14px 14px;
@@ -568,13 +565,18 @@
       },
       previdenza: {
         note: 'Pensione integrativa e pianificazione previdenziale.',
-        docs: [],
-        wa: 'Ciao Vincenzo, vorrei informazioni su Previdenza.'
+        docs: [
+          { title: 'Alleata Previdenza', pdf: './brochure/ALLEATA_PREVIDENZA.pdf', fileName: 'ALLEATA_PREVIDENZA.pdf' }
+        ],
+        wa: 'Ciao Vincenzo, vorrei informazioni su Alleata Previdenza.'
       },
       risparmio: {
         note: 'Piani per costruire liquidità e obiettivi nel tempo.',
-        docs: [],
-        wa: 'Ciao Vincenzo, vorrei informazioni su Risparmio.'
+        docs: [
+          { title: 'Smart Evergreen', pdf: './brochure/Smart_Evergreen.pdf', fileName: 'Smart_Evergreen.pdf' },
+          { title: 'Orizzonte Smart', pdf: './brochure/Orizzonte-Smart.pdf', fileName: 'Orizzonte-Smart.pdf' }
+        ],
+        wa: 'Ciao Vincenzo, vorrei informazioni sulle soluzioni di Risparmio.'
       },
       protezione: {
         note: 'Tutela di casa, famiglia, reddito e salute.',
@@ -593,7 +595,8 @@
           { title: 'Valore Evergreen', pdf: './brochure/Valore_Evergreen.pdf', fileName: 'Valore_Evergreen.pdf' },
           { title: 'Valore Sostenibile', pdf: './brochure/Valore_Sostenibile.pdf', fileName: 'Valore_Sostenibile.pdf' },
           { title: 'Valore Oro', pdf: './brochure/ValoreOro.pdf', fileName: 'ValoreOro.pdf' },
-          { title: 'Orizzonte Valore', pdf: './brochure/Orizzonte-Valore.pdf', fileName: 'Orizzonte-Valore.pdf' }
+          { title: 'Orizzonte Valore', pdf: './brochure/Orizzonte-Valore.pdf', fileName: 'Orizzonte-Valore.pdf' },
+          { title: 'Stile Unico', pdf: './brochure/stile-unico.pdf', fileName: 'stile-unico.pdf' }
         ],
         wa: 'Ciao Vincenzo, vorrei informazioni sulle soluzioni di Investimento.'
       }
