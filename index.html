@@ -26,8 +26,8 @@
     :root {
       --bg: #070d19;
       --surface: #101a2e;
-      --surface-2: rgba(255, 255, 255, 0.05);
-      --border: rgba(255, 255, 255, 0.11);
+      --surface-2: rgba(255, 255, 255, 0.055);
+      --border: rgba(255, 255, 255, 0.14);
       --text: #f8fafc;
       --muted: #94a3b8;
       --accent: #38bdf8;
@@ -54,7 +54,7 @@
 
     .card {
       width: 100%;
-      max-width: 430px;
+      max-width: 440px;
       background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.01)), var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
@@ -112,16 +112,17 @@
       font-weight: 600;
       cursor: pointer;
     }
-    .icon-btn:hover { background: rgba(255,255,255,0.1); }
+    .icon-btn:hover { background: rgba(255,255,255,0.12); }
 
     .profile {
       text-align: center;
       margin-bottom: 22px;
     }
 
+    /* Cornice pulita senza sfumatura arcobaleno */
     .avatar {
-      width: 96px;
-      height: 96px;
+      width: 98px;
+      height: 98px;
       margin: 0 auto 14px;
       border-radius: 50%;
       display: grid;
@@ -129,9 +130,9 @@
       font-size: 1.8rem;
       font-weight: 700;
       color: #07111f;
-      background: linear-gradient(135deg, var(--accent), var(--gold));
-      border: 3px solid rgba(255,255,255,0.18);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+      background: #16233d;
+      border: 2.5px solid rgba(226, 184, 87, 0.65);
+      box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.14), 0 12px 28px rgba(0, 0, 0, 0.45);
       overflow: hidden;
     }
 
@@ -201,7 +202,7 @@
       transition: transform 0.12s ease, background 0.12s ease;
     }
     .tile:hover {
-      background: rgba(255,255,255,0.09);
+      background: rgba(255,255,255,0.1);
       transform: translateY(-1px);
     }
     .tile-head {
@@ -216,32 +217,45 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
     }
 
+    /* Maggiore leggibilità per Copia tel e Condividi */
     .mini-btn {
-      background: transparent;
-      border: 1px solid var(--border);
-      color: var(--text);
+      background: rgba(255, 255, 255, 0.065);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #ffffff;
       border-radius: 12px;
-      padding: 9px 8px;
-      font-size: 0.82rem;
+      padding: 10px 8px;
+      font-size: 0.84rem;
       font-weight: 600;
       cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
     }
-    .mini-btn:hover { background: var(--surface-2); }
+    .mini-btn:hover {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: rgba(56, 189, 248, 0.45);
+    }
 
+    /* Stacco visivo sulla sezione finale */
     .services {
-      padding: 16px 4px 4px;
-      border-top: 1px solid var(--border);
+      margin-top: 4px;
+      padding: 16px 14px 14px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0.07), rgba(226, 184, 87, 0.05));
+      border: 1px solid rgba(226, 184, 87, 0.26);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
       text-align: center;
     }
 
     .motto {
       margin: 0 0 12px;
-      color: var(--text);
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      color: #fef3c7;
       font-style: italic;
-      font-size: 0.9rem;
+      font-weight: 500;
+      font-size: 0.92rem;
       letter-spacing: -0.01em;
     }
 
@@ -254,38 +268,38 @@
 
     .chip {
       font-family: inherit;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 600;
-      color: var(--muted);
-      background: transparent;
-      border: 1px solid var(--border);
-      padding: 6px 12px;
+      color: var(--text);
+      background: rgba(7, 13, 25, 0.55);
+      border: 1px solid rgba(56, 189, 248, 0.34);
+      padding: 6px 11px;
       border-radius: 999px;
       cursor: pointer;
       transition: all 0.15s ease;
     }
     .chip:hover {
-      color: var(--text);
-      border-color: rgba(255,255,255,0.28);
+      background: rgba(56, 189, 248, 0.2);
+      border-color: var(--accent);
     }
     .chip.active {
-      background: var(--text);
-      border-color: var(--text);
-      color: var(--bg);
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #07111f;
     }
 
     .drawer {
       margin-top: 14px;
       padding-top: 12px;
-      border-top: 1px dashed var(--border);
+      border-top: 1px dashed rgba(255, 255, 255, 0.2);
       text-align: left;
       animation: fadeUp 0.2s ease-out;
     }
 
     .drawer-note {
       margin: 0 0 10px;
-      font-size: 0.81rem;
-      color: var(--muted);
+      font-size: 0.82rem;
+      color: #cbd5e1;
       line-height: 1.45;
     }
 
@@ -294,14 +308,14 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 7px 0;
-      border-bottom: 1px solid rgba(255,255,255,0.06);
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
     }
     .doc-item:last-of-type { border-bottom: 0; }
 
     .doc-name {
-      font-size: 0.8rem;
-      font-weight: 500;
+      font-size: 0.81rem;
+      font-weight: 600;
       color: var(--text);
     }
 
@@ -312,19 +326,19 @@
     }
 
     .doc-links a {
-      font-size: 0.75rem;
-      font-weight: 600;
+      font-size: 0.76rem;
+      font-weight: 700;
       text-decoration: none;
       color: var(--accent);
     }
-    .doc-links a.dl { color: var(--muted); }
+    .doc-links a.dl { color: var(--gold); }
     .doc-links a:hover { text-decoration: underline; }
 
     .drawer-wa {
       display: inline-block;
       margin-top: 10px;
-      font-size: 0.78rem;
-      font-weight: 600;
+      font-size: 0.8rem;
+      font-weight: 700;
       color: #4ade80;
       text-decoration: none;
     }
