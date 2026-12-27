@@ -513,4 +513,136 @@
       toast.textContent = msg;
       toast.classList.add('show');
       clearTimeout(window.__toastTimer);
-      window.__toastTimer
+      window.__toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+
+    async function copyText(text, okMsg) {
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast(okMsg);
+      } catch {
+        showToast('Copia manuale: ' + text);
+      }
+    }
+
+    document.getElementById('openQrBtn').addEventListener('click', () => qrDialog.showModal());
+    document.getElementById('closeQrBtn').addEventListener('click', () => qrDialog.close());
+    document.getElementById('copyLinkBtn').addEventListener('click', () => copyText(cardUrl, 'Link copiato'));
+    document.getElementById('copyPhoneBtn').addEventListener('click', () => copyText('+393888983886', 'Numero copiato'));
+
+    document.getElementById('shareBtn').addEventListener('click', async () => {
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: "Vincenzo D'Antuono — Private Advisor",
+            text: 'Biglietto digitale di Vincenzo D’Antuono (Alleanza Assicurazioni S.p.A.)',
+            url: cardUrl
+          });
+        } catch {}
+      } else {
+        copyText(cardUrl, 'Link copiato');
+      }
+    });
+
+    const serviceInfo = {
+      banca: {
+        note: 'Conto corrente Banca Generali in esclusiva per Clienti Alleanza.',
+        docs: [
+          { title: 'Conto Unico', pdf: './brochure/Conto-Unico.pdf', fileName: 'Conto-Unico.pdf' }
+        ],
+        wa: 'Ciao Vincenzo, vorrei informazioni su Conto Unico.'
+      },
+      previdenza: {
+        note: 'Pensione integrativa e pianificazione previdenziale.',
+        docs: [],
+        wa: 'Ciao Vincenzo, vorrei informazioni su Previdenza.'
+      },
+      risparmio: {
+        note: 'Piani per costruire liquidità e obiettivi nel tempo.',
+        docs: [],
+        wa: 'Ciao Vincenzo, vorrei informazioni su Risparmio.'
+      },
+      protezione: {
+        note: 'Tutela di casa, famiglia, reddito e salute.',
+        docs: [
+          { title: 'Casa Semplice', pdf: './brochure/CasaSemplice.pdf', fileName: 'CasaSemplice.pdf' },
+          { title: 'Semplice', pdf: './brochure/Semplice.pdf', fileName: 'Semplice.pdf' },
+          { title: 'PerAmore', pdf: './brochure/PerAmore.pdf', fileName: 'PerAmore.pdf' },
+          { title: 'PerSempre', pdf: './brochure/PERSEMPRE.pdf', fileName: 'PERSEMPRE.pdf' },
+          { title: 'WSalute', pdf: './brochure/Wsalute.pdf', fileName: 'Wsalute.pdf' }
+        ],
+        wa: 'Ciao Vincenzo, vorrei informazioni sulle soluzioni di Protezione.'
+      },
+      investimento: {
+        note: 'Soluzioni per valorizzare e diversificare il capitale.',
+        docs: [
+          { title: 'Valore Evergreen', pdf: './brochure/Valore_Evergreen.pdf', fileName: 'Valore_Evergreen.pdf' },
+          { title: 'Valore Sostenibile', pdf: './brochure/Valore_Sostenibile.pdf', fileName: 'Valore_Sostenibile.pdf' },
+          { title: 'Valore Oro', pdf: './brochure/ValoreOro.pdf', fileName: 'ValoreOro.pdf' },
+          { title: 'Orizzonte Valore', pdf: './brochure/Orizzonte-Valore.pdf', fileName: 'Orizzonte-Valore.pdf' }
+        ],
+        wa: 'Ciao Vincenzo, vorrei informazioni sulle soluzioni di Investimento.'
+      }
+    };
+
+    const drawer = document.getElementById('serviceDrawer');
+    const drawerNote = document.getElementById('drawerNote');
+    const drawerDocs = document.getElementById('drawerDocs');
+    const drawerWa = document.getElementById('drawerWa');
+    const chips = document.querySelectorAll('.chip[data-service]');
+
+    function renderDrawerDocs(docs) {
+      drawerDocs.replaceChildren();
+      if (!docs.length) return;
+
+      docs.forEach((doc) => {
+        const row = document.createElement('div');
+        row.className = 'doc-item';
+
+        const name = document.createElement('span');
+        name.className = 'doc-name';
+        name.textContent = doc.title;
+
+        const links = document.createElement('div');
+        links.className = 'doc-links';
+
+        const read = document.createElement('a');
+        read.href = doc.pdf;
+        read.target = '_blank';
+        read.rel = 'noopener';
+        read.textContent = 'Leggi';
+
+        const dl = document.createElement('a');
+        dl.className = 'dl';
+        dl.href = doc.pdf;
+        dl.setAttribute('download', doc.fileName);
+        dl.textContent = 'Scarica';
+
+        links.append(read, dl);
+        row.append(name, links);
+        drawerDocs.appendChild(row);
+      });
+    }
+
+    chips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        const key = chip.dataset.service;
+        const active = chip.classList.contains('active');
+        chips.forEach((c) => c.classList.remove('active'));
+
+        if (active) {
+          drawer.hidden = true;
+          return;
+        }
+
+        const info = serviceInfo[key];
+        chip.classList.add('active');
+        drawerNote.textContent = info.note;
+        renderDrawerDocs(info.docs);
+        drawerWa.href = 'https://wa.me/393888983886?text=' + encodeURIComponent(info.wa);
+        drawer.hidden = false;
+      });
+    });
+  </script>
+</body>
+</html>
