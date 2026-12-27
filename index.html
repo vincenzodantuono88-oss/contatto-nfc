@@ -318,6 +318,7 @@
 
     .doc-links {
       display: inline-flex;
+      align-items: center;
       gap: 10px;
       flex-shrink: 0;
     }
@@ -330,6 +331,18 @@
     }
     .doc-links a.dl { color: var(--gold); }
     .doc-links a:hover { text-decoration: underline; }
+
+    .doc-action {
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--gold);
+      background: transparent;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+    }
+    .doc-action:hover { text-decoration: underline; }
 
     .drawer-wa {
       display: inline-block;
@@ -536,6 +549,16 @@
       }
     }
 
+    async function shareLink(title, url) {
+      if (navigator.share) {
+        try {
+          await navigator.share({ title, url });
+        } catch {}
+      } else {
+        copyText(url, 'Link copiato');
+      }
+    }
+
     document.getElementById('openQrBtn').addEventListener('click', () => qrDialog.showModal());
     document.getElementById('closeQrBtn').addEventListener('click', () => qrDialog.close());
     document.getElementById('copyLinkBtn').addEventListener('click', () => copyText(cardUrl, 'Link copiato'));
@@ -561,6 +584,12 @@
         docs: [
           { title: 'Conto Unico', pdf: './brochure/Conto-Unico.pdf', fileName: 'Conto-Unico.pdf' }
         ],
+        guides: [
+          {
+            title: 'Primo acesso e attivazione app banca generali',
+            url: 'https://www.youtube.com/watch?v=S5QNx5Js1WQ'
+          }
+        ],
         wa: 'Ciao Vincenzo, vorrei informazioni su Conto Unico.'
       },
       previdenza: {
@@ -568,6 +597,7 @@
         docs: [
           { title: 'Alleata Previdenza', pdf: './brochure/ALLEATA_PREVIDENZA.pdf', fileName: 'ALLEATA_PREVIDENZA.pdf' }
         ],
+        guides: [],
         wa: 'Ciao Vincenzo, vorrei informazioni su Alleata Previdenza.'
       },
       risparmio: {
@@ -576,6 +606,7 @@
           { title: 'Smart Evergreen', pdf: './brochure/Smart_Evergreen.pdf', fileName: 'Smart_Evergreen.pdf' },
           { title: 'Orizzonte Smart', pdf: './brochure/Orizzonte-Smart.pdf', fileName: 'Orizzonte-Smart.pdf' }
         ],
+        guides: [],
         wa: 'Ciao Vincenzo, vorrei informazioni sulle soluzioni di Risparmio.'
       },
       protezione: {
@@ -587,6 +618,7 @@
           { title: 'PerSempre', pdf: './brochure/PERSEMPRE.pdf', fileName: 'PERSEMPRE.pdf' },
           { title: 'WSalute', pdf: './brochure/Wsalute.pdf', fileName: 'Wsalute.pdf' }
         ],
+        guides: [],
         wa: 'Ciao Vincenzo, vorrei informazioni sulle soluzioni di Protezione.'
       },
       investimento: {
@@ -598,6 +630,7 @@
           { title: 'Orizzonte Valore', pdf: './brochure/Orizzonte-Valore.pdf', fileName: 'Orizzonte-Valore.pdf' },
           { title: 'Stile Unico', pdf: './brochure/stile-unico.pdf', fileName: 'stile-unico.pdf' }
         ],
+        guides: [],
         wa: 'Ciao Vincenzo, vorrei informazioni sulle soluzioni di Investimento.'
       }
     };
@@ -608,11 +641,10 @@
     const drawerWa = document.getElementById('drawerWa');
     const chips = document.querySelectorAll('.chip[data-service]');
 
-    function renderDrawerDocs(docs) {
+    function renderDrawerContent(info) {
       drawerDocs.replaceChildren();
-      if (!docs.length) return;
 
-      docs.forEach((doc) => {
+      (info.docs || []).forEach((doc) => {
         const row = document.createElement('div');
         row.className = 'doc-item';
 
@@ -639,6 +671,34 @@
         row.append(name, links);
         drawerDocs.appendChild(row);
       });
+
+      (info.guides || []).forEach((guide) => {
+        const row = document.createElement('div');
+        row.className = 'doc-item';
+
+        const name = document.createElement('span');
+        name.className = 'doc-name';
+        name.textContent = guide.title;
+
+        const links = document.createElement('div');
+        links.className = 'doc-links';
+
+        const watch = document.createElement('a');
+        watch.href = guide.url;
+        watch.target = '_blank';
+        watch.rel = 'noopener';
+        watch.textContent = 'Guarda';
+
+        const share = document.createElement('button');
+        share.type = 'button';
+        share.className = 'doc-action';
+        share.textContent = 'Condividi';
+        share.addEventListener('click', () => shareLink(guide.title, guide.url));
+
+        links.append(watch, share);
+        row.append(name, links);
+        drawerDocs.appendChild(row);
+      });
     }
 
     chips.forEach((chip) => {
@@ -655,7 +715,7 @@
         const info = serviceInfo[key];
         chip.classList.add('active');
         drawerNote.textContent = info.note;
-        renderDrawerDocs(info.docs);
+        renderDrawerContent(info);
         drawerWa.href = 'https://wa.me/393888983886?text=' + encodeURIComponent(info.wa);
         drawer.hidden = false;
       });
