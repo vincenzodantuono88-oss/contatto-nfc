@@ -361,6 +361,15 @@
       color: var(--muted);
     }
 
+    .disclaimer {
+      margin-top: 6px;
+      text-align: center;
+      font-size: 0.68rem;
+      line-height: 1.4;
+      color: var(--muted);
+      opacity: 0.82;
+    }
+
     .toast {
       position: fixed;
       left: 50%;
@@ -490,7 +499,7 @@
 
     <section class="services" aria-label="Ambiti e brochure">
       <p class="motto">“Proteggersi prima per investire meglio”</p>
-      <div class="chips" role="tablist">
+      <div class="chips" role="group" aria-label="Categorie servizi">
         <button class="chip" type="button" data-service="banca">Conto Unico</button>
         <button class="chip" type="button" data-service="previdenza">Previdenza</button>
         <button class="chip" type="button" data-service="risparmio">Risparmio</button>
@@ -507,6 +516,9 @@
     <div class="footer">
       vincenzodantuono88-oss.github.io/contatto-nfc
     </div>
+    <p class="disclaimer">
+      Materiale promozionale e informativo. Per condizioni e dettagli contrattuali fare riferimento ai Set Informativi e ai Fogli Informativi ufficiali.
+    </p>
   </main>
 
   <dialog id="qrDialog">
@@ -569,7 +581,7 @@
         try {
           await navigator.share({
             title: "Vincenzo D'Antuono — Private Advisor",
-            text: 'Biglietto digitale di Vincenzo D’Antuono (Alleanza Assicurazioni S.p.A.)',
+            text: "Biglietto digitale di Vincenzo D'Antuono (Alleanza Assicurazioni S.p.A.)",
             url: cardUrl
           });
         } catch {}
@@ -586,7 +598,7 @@
         ],
         guides: [
           {
-            title: 'Primo acesso e attivazione app banca generali',
+            title: 'Primo accesso e attivazione app Banca Generali',
             url: 'https://www.youtube.com/watch?v=S5QNx5Js1WQ'
           }
         ],
