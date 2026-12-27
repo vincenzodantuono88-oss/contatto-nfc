@@ -261,13 +261,98 @@
       margin-top: 10px;
     }
     .chip {
+      font-family: inherit;
       font-size: 0.73rem;
+      font-weight: 600;
       color: var(--text);
       background: rgba(56, 189, 248, 0.1);
       border: 1px solid rgba(56, 189, 248, 0.25);
-      padding: 4px 9px;
+      padding: 5px 10px;
       border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
     }
+    .chip:hover { background: rgba(56, 189, 248, 0.2); }
+    .chip.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #07111f;
+    }
+
+    .service-detail {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--text);
+      line-height: 1.45;
+      animation: fadeUp 0.2s ease-out;
+    }
+    .service-detail p {
+      margin: 0 0 8px;
+      color: var(--muted);
+    }
+
+    .doc-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+    .doc-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+    }
+    .doc-title {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.25;
+    }
+    .doc-actions {
+      display: inline-flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .doc-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      font-size: 0.73rem;
+      font-weight: 600;
+      border-radius: 8px;
+      padding: 6px 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+    }
+    .doc-btn.primary {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: rgba(56, 189, 248, 0.35);
+    }
+    .doc-empty {
+      margin: 0 0 10px;
+      font-size: 0.77rem;
+      color: var(--muted);
+    }
+
+    .service-wa {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #4ade80;
+      text-decoration: none;
+    }
+    .service-wa:hover { text-decoration: underline; }
 
     .footer {
       margin-top: 16px;
@@ -407,12 +492,19 @@
       <strong>Consulenza personalizzata</strong>
       <blockquote class="motto">“Proteggersi prima per investire meglio”</blockquote>
       Affiancamento dedicato per proteggere il presente e pianificare il futuro.
-      <div class="chips">
-        <span class="chip">Banca</span>
-        <span class="chip">Previdenza</span>
-        <span class="chip">Risparmio</span>
-        <span class="chip">Protezione</span>
-        <span class="chip">Investimento</span>
+      <div class="chips" role="tablist" aria-label="Aree di consulenza">
+        <button class="chip" type="button" data-service="banca">Banca</button>
+        <button class="chip" type="button" data-service="previdenza">Previdenza</button>
+        <button class="chip" type="button" data-service="risparmio">Risparmio</button>
+        <button class="chip" type="button" data-service="protezione">Protezione</button>
+        <button class="chip" type="button" data-service="investimento">Investimento</button>
+      </div>
+      <div class="service-detail" id="serviceDetail" hidden>
+        <p id="serviceText"></p>
+        <div class="doc-list" id="docList"></div>
+        <a class="service-wa" id="serviceWa" href="#" target="_blank" rel="noopener">
+          Chiedi info su WhatsApp →
+        </a>
       </div>
     </div>
 
@@ -478,6 +570,119 @@
       } else {
         copyText(cardUrl, 'Link copiato');
       }
+    });
+
+    const serviceInfo = {
+      banca: {
+        text: 'Operatività e gestione della liquidità nella pianificazione quotidiana.',
+        docs: [],
+        wa: 'Ciao Vincenzo, vorrei informazioni sui servizi in ambito Banca.'
+      },
+      previdenza: {
+        text: 'Previdenza complementare per costruire la pensione integrativa nel tempo.',
+        docs: [
+          { title: 'Alleata Previdenza', pdf: './brochure/alleata-previdenza.pdf', fileName: 'Alleata-Previdenza.pdf' }
+        ],
+        wa: 'Ciao Vincenzo, vorrei informazioni su Alleata Previdenza.'
+      },
+      risparmio: {
+        text: 'Soluzioni di risparmio strutturate per accompagnare i tuoi progetti.',
+        docs: [
+          { title: 'Smart Evergreen di Alleanza', pdf: './brochure/smart-evergreen.pdf', fileName: 'Smart-Evergreen-Alleanza.pdf' },
+          { title: 'Orizzonte Smart', pdf: './brochure/orizzonte-smart.pdf', fileName: 'Orizzonte-Smart.pdf' }
+        ],
+        wa: 'Ciao Vincenzo, vorrei informazioni sulle soluzioni di Risparmio.'
+      },
+      protezione: {
+        text: 'Tutela di persona, famiglia, salute, casa e patrimonio.',
+        docs: [
+          { title: 'ProtezionePerAmore di Alleanza', pdf: './brochure/protezione-per-amore.pdf', fileName: 'ProtezionePerAmore-Alleanza.pdf' },
+          { title: 'PerSempre di Alleanza', pdf: './brochure/per-sempre.pdf', fileName: 'PerSempre-Alleanza.pdf' },
+          { title: 'WSalute di Alleanza', pdf: './brochure/wsalute.pdf', fileName: 'WSalute-Alleanza.pdf' },
+          { title: 'Semplice con Alleanza', pdf: './brochure/semplice-con-alleanza.pdf', fileName: 'Semplice-con-Alleanza.pdf' },
+          { title: 'Casa Semplice di Alleanza', pdf: './brochure/casa-semplice.pdf', fileName: 'Casa-Semplice-Alleanza.pdf' }
+        ],
+        wa: 'Ciao Vincenzo, vorrei informazioni sulle soluzioni di Protezione.'
+      },
+      investimento: {
+        text: 'Strategie di investimento per valorizzare e diversificare il capitale.',
+        docs: [
+          { title: 'Reinveso Evergreen di Alleanza', pdf: './brochure/reinveso-evergreen.pdf', fileName: 'Reinveso-Evergreen-Alleanza.pdf' },
+          { title: 'Valore Evergreen di Alleanza', pdf: './brochure/valore-evergreen.pdf', fileName: 'Valore-Evergreen-Alleanza.pdf' },
+          { title: 'Valore Sostenibile di Alleanza', pdf: './brochure/valore-sostenibile.pdf', fileName: 'Valore-Sostenibile-Alleanza.pdf' },
+          { title: 'Valore Oro', pdf: './brochure/valore-oro.pdf', fileName: 'Valore-Oro.pdf' },
+          { title: 'Orizzonte Valore', pdf: './brochure/orizzonte-valore.pdf', fileName: 'Orizzonte-Valore.pdf' },
+          { title: 'Stile Unico di Alleanza', pdf: './brochure/stile-unico.pdf', fileName: 'Stile-Unico-Alleanza.pdf' }
+        ],
+        wa: 'Ciao Vincenzo, vorrei informazioni sulle soluzioni di Investimento.'
+      }
+    };
+
+    const serviceDetail = document.getElementById('serviceDetail');
+    const serviceText = document.getElementById('serviceText');
+    const docList = document.getElementById('docList');
+    const serviceWa = document.getElementById('serviceWa');
+    const chips = document.querySelectorAll('.chip[data-service]');
+
+    function renderDocs(docs) {
+      docList.replaceChildren();
+      if (!docs.length) {
+        const empty = document.createElement('p');
+        empty.className = 'doc-empty';
+        empty.textContent = 'Brochure in aggiornamento: puoi chiedere dettagli direttamente su WhatsApp.';
+        docList.appendChild(empty);
+        return;
+      }
+
+      docs.forEach((doc) => {
+        const row = document.createElement('div');
+        row.className = 'doc-row';
+
+        const title = document.createElement('span');
+        title.className = 'doc-title';
+        title.textContent = doc.title;
+
+        const actions = document.createElement('div');
+        actions.className = 'doc-actions';
+
+        const readLink = document.createElement('a');
+        readLink.className = 'doc-btn primary';
+        readLink.href = doc.pdf;
+        readLink.target = '_blank';
+        readLink.rel = 'noopener';
+        readLink.textContent = 'Leggi';
+
+        const dlLink = document.createElement('a');
+        dlLink.className = 'doc-btn';
+        dlLink.href = doc.pdf;
+        dlLink.setAttribute('download', doc.fileName);
+        dlLink.textContent = 'PDF';
+
+        actions.append(readLink, dlLink);
+        row.append(title, actions);
+        docList.appendChild(row);
+      });
+    }
+
+    chips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        const key = chip.dataset.service;
+        const isAlreadyActive = chip.classList.contains('active');
+
+        chips.forEach((c) => c.classList.remove('active'));
+
+        if (isAlreadyActive) {
+          serviceDetail.hidden = true;
+          return;
+        }
+
+        const info = serviceInfo[key];
+        chip.classList.add('active');
+        serviceText.textContent = info.text;
+        renderDocs(info.docs);
+        serviceWa.href = 'https://wa.me/393888983886?text=' + encodeURIComponent(info.wa);
+        serviceDetail.hidden = false;
+      });
     });
   </script>
 </body>
